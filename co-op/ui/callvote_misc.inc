@@ -273,14 +273,36 @@ Button
     hovercommand "globalwidgetcommand tooltip_callvote title \"$$c#112$$\""
     hoverexitcommand "globalwidgetcommand tooltip_callvote title \"\""
 }
-//coop a gate two birds mod
+//coop a gate two birds mod - half size
 resource
 Button
 {
 	cvarvisibility coop_ui_vt 4 ==
-	title "$$c#038$$"
+	title "The Colonists - Colony 7"
+	name 	"coopOptionsLvlCol7Btn"
+	rect	275 300 170 20
+	font serpentinemedium-10
+	fgcolor 		0.953 0.667 0.271 1.000
+	bgcolor 		0.12 0.15 0.25 0.7
+	hoverbgcolor 	0.22 0.80 0.35 1.0
+	hoverfgcolor 		0.000 0.000 0.000 1.000
+	
+	verticaljustify top
+	
+	clicksound sound/misc/menu/click.wav
+ 
+	stuffcommand "set coop_ui_vt 30;set coop_ui_smn Custom_Maps;set coop_ui_sm 30"
+    hovercommand "globalwidgetcommand tooltip_callvote title \"$$c#112$$\""
+    hoverexitcommand "globalwidgetcommand tooltip_callvote title \"\""
+}
+//coop a gate two birds mod - half size
+resource
+Button
+{
+	cvarvisibility coop_ui_vt 4 ==
+	title "The Colonists - GBS"
 	name 	"coopOptionsLvlGbsBtn"
-	rect	275 300 328 20
+	rect	447 300 154 20
 	font serpentinemedium-10
 	fgcolor 		0.953 0.667 0.271 1.000
 	bgcolor 		0.12 0.15 0.25 0.7
