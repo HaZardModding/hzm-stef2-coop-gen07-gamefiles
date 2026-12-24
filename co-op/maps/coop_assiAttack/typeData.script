@@ -1,0 +1,28 @@
+string typeData_getTypeOf(entity eObject);
+
+string typeData_getTypeOf(entity eObject)
+{
+	if(!doesEntityExist(eObject)){ return ""; }
+	string sModel;
+	string sClass;
+	string sTargetname;
+	sModel = eObject.getModelName();
+	sClass = globalCoop_return_className(eObject);
+	sTargetname = eObject.getRawTargetname();
+
+	//coop_returnIntFind
+	if(sClass == "Actor"){
+		if(coop_find(sModel,"borg_drone")){
+			return "drone";
+		}
+	}
+	if(sClass == "ScriptSlave"){
+		if(coop_find(globalCoop_return_stringToLower(sTargetname),"ff") == 0){
+			return "forcefield";
+		}
+	}
+	if(sClass == "Object"){
+		if(sModel == ""){ return ""; }
+	}
+	return ""+globalCoop_return_stringToLower(sClass);
+}
