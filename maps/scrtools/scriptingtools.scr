@@ -74,6 +74,7 @@ float countGet(entity e,string sName);
 void countSet(entity e,string sName,float iValue);
 void messagePlayer(entity e, string sMessage);
 void replaceWith(entity e,string sClass);
+void objectFollowObject(entity e, entity eFollow, float fTime, vector vOffset);
 
 void scritingToolsMain()
 //----------------------------------------------------------------------
@@ -220,7 +221,7 @@ void callReliably(string sTreadName)
 
 void callReliablyActivator(string sTreadName, entity eActivator)
 //----------------------------------------------------------------------
-//Calls a thread from a trigger...
+//Calls a thread from a trigger and sets a activator
 //This does not crash the game if that thread does not exist
 //----------------------------------------------------------------------
 {
@@ -1109,3 +1110,67 @@ void replaceWith(entity e,string sClass) //update[3]
 	if( vAngles != '0 0 0')	{e.angles( vAngles );}
 	e.setSize( vMins , vMaxs );	
 }
+
+
+void objectFollowObject(entity e, entity eFollow, float fTime, vector vOffset)
+//----------------------------------------------------------------------
+// Make a script_object or script_model move towards the other object
+// can be used to make objectFollowPlayer
+// updates each frame, this makes it look like it is following the player
+//----------------------------------------------------------------------
+{
+	float fExit;
+	if(!doesEntityExist(e)){
+		thread printConsole("objectFollowPlayer parameter1 - given entity was not found");
+		fExit=1;
+	}
+	if(!doesEntityExist(eFollow)){
+		thread printConsole("objectFollowPlayer parameter2 - given entity was not found");
+		fExit=1;
+	}
+	if(fTime<=0){
+		thread printConsole("objectFollowPlayer parameter3 - was lower or equal to 0");
+		fExit=1;
+	}
+	if(fExit){
+		return;
+	}
+	
+	vector vOrigin;
+	vector vOri;
+	vector vObject;
+	vOrigin = e.getOrigin();
+	
+	while(1){
+		if(!doesEntityExist(e)){
+			return;
+		}
+		if(doesEntityExist(eFollow)){
+			vObject = eFollow.getOrigin();
+			vObject_x += vOffset_x;
+			vObject_y += vOffset_y;
+			vObject_z += vOffset_z;
+			
+			if(vectorLength(vOri - vObject) <= 1){
+				return;
+			}
+			if(fTime<=0.05){
+				return;
+			}
+			e.movetoPos(vObject);
+			e.time( fTime );
+			fTime -= 0.05;
+			wait(0.05);
+		}
+		
+		if(!doesEntityExist(e)){
+			return;
+		}
+		if(!doesEntityExist(eFollow)){
+			e.movetoPos(vOrigin);
+			e.time(0.05);
+			return;			
+		}
+	}
+}
+
