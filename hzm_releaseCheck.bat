@@ -8,53 +8,53 @@ echo preparing a relase of the HZM Coop Mod.
 echo.
 echo -1--------------------------setup_mainmenu.inc
 echo Check Build version in Main menu include file.
-echo :: cvarvisibility coop_ver 6xx !=
+echo :: cvarvisibility coop_ver 7xxxx !=
 echo ----------------------------------------------
 echo MAKE SURE ANY NEW CFG FILES END WITH A EMPTY LINE
 echo ----------------------------------------------
-start coop_mod\ui\mainmenu.inc
+start co-op\ui\mainmenu.inc
 pause
 
 cls
-echo -1--------------coop_mod\ui\setup_mainmenu.inc
+echo -1--------------co-op\ui\setup_mainmenu.inc
 echo -2-----------------------detect.cfg--setup.cfg
 echo Check Coop Version Commands
-echo seta coop_ver 600xx - setup.cfg
-echo coopinstalled 600xx - detect.cfg
+echo seta coop_ver 7xxxx - setup.cfg
+echo coopinstalled 7xxxx - detect.cfg
 echo ----------------------------------------------
-start coop_mod\cfg\setup.cfg
-start coop_mod\cfg\detect.cfg
+start co-op\cfg\setup.cfg
+start co-op\cfg\detect.cfg
 pause
 
 cls
-echo -1--------------coop_mod\ui\setup_mainmenu.inc
-echo -2--------coop_mod\cfg\ setup.cfg + detect.cfg
+echo -1--------------co-op\ui\setup_mainmenu.inc
+echo -2--------co-op\cfg\ setup.cfg + detect.cfg
 echo -3------------------c++ Gamecode Build Version
 echo Check Build version in Gamecode, game.h
-echo #define COOP_BUILD 6xx
+echo #define COOP_BUILD 7xxxx
 echo ----------------------------------------------
 cd ../
-start _GAMECODE\code\dlls\game\game.h
-cd _GAMEFILES
+start gamecode\coop\code\coop_config.hpp
+cd gamefiles
 pause
 
 cls
-echo -1--------------coop_mod\ui\setup_mainmenu.inc
-echo -2--------coop_mod\cfg\ setup.cfg + detect.cfg
+echo -1--------------co-op\ui\setup_mainmenu.inc
+echo -2--------co-op\cfg\ setup.cfg + detect.cfg
 echo -3------------------c++ Gamecode Build Version
 echo -4--------------------------------INI-FILES---
 echo Check if INI-Files need updating.
 echo New Enemies and Kill Messages ?
 echo New Maps, new Map voting Options ?
 echo ----------------------------------------------
-start deathlist.ini
-start maplist.ini
-start vote_maplist.ini
+start co-op\config\deathlist.ini
+start co-op\config\maplist.ini
+start co-op\config\vote_maplist.ini
 pause
 
 cls
-echo -1--------------coop_mod\ui\setup_mainmenu.inc
-echo -2--------coop_mod\cfg\ setup.cfg + detect.cfg
+echo -1--------------co-op\ui\setup_mainmenu.inc
+echo -2--------co-op\cfg\ setup.cfg + detect.cfg
 echo -3------------------c++ Gamecode Build Version
 echo -4--------------------------------INI-FILES---
 echo -5------------------------globalstrings.loc---
@@ -66,8 +66,8 @@ start loc\eng\stringresource\globalstrings.loc
 pause
 
 cls
-echo -1--------------coop_mod\ui\setup_mainmenu.inc
-echo -2--------coop_mod\cfg\ setup.cfg + detect.cfg
+echo -1--------------co-op\ui\setup_mainmenu.inc
+echo -2--------co-op\cfg\ setup.cfg + detect.cfg
 echo -3------------------c++ Gamecode Build Version
 echo -4--------------------------------INI-FILES---
 echo -5------------------------globalstrings.loc---
@@ -79,8 +79,8 @@ start global\leveldefs.txt
 pause
 
 cls
-echo -1--------------coop_mod\ui\setup_mainmenu.inc
-echo -2--------coop_mod\cfg\ setup.cfg + detect.cfg
+echo -1--------------co-op\ui\setup_mainmenu.inc
+echo -2--------co-op\cfg\ setup.cfg + detect.cfg
 echo -3------------------c++ Gamecode Build Version
 echo -4--------------------------------INI-FILES---
 echo -5------------------------globalstrings.loc---
@@ -89,12 +89,12 @@ echo -7-----callvote_*.inc AND startserver_*.inc---
 echo Check Coop specific Start Server and Callvote 
 echo menu include files, do maps need to be added ?
 echo ----------------------------------------------
-start coop_mod\ui
+start co-op\ui
 pause
 
 cls
-echo -1--------------coop_mod\ui\setup_mainmenu.inc
-echo -2--------coop_mod\cfg\ setup.cfg + detect.cfg
+echo -1--------------co-op\ui\setup_mainmenu.inc
+echo -2--------co-op\cfg\ setup.cfg + detect.cfg
 echo -3------------------c++ Gamecode Build Version
 echo -4--------------------------------INI-FILES---
 echo -5------------------------globalstrings.loc---
@@ -109,8 +109,8 @@ start _RELASE
 pause
 
 cls
-echo -1--------------coop_mod\ui\setup_mainmenu.inc
-echo -2--------coop_mod\cfg\ setup.cfg + detect.cfg
+echo -1--------------co-op\ui\setup_mainmenu.inc
+echo -2--------co-op\cfg\ setup.cfg + detect.cfg
 echo -3------------------c++ Gamecode Build Version
 echo -4--------------------------------INI-FILES---
 echo -5------------------------globalstrings.loc---
@@ -129,8 +129,8 @@ pause
 
 cls
 cd _GAMEFILES
-echo -1--------------coop_mod\ui\setup_mainmenu.inc
-echo -2--------coop_mod\cfg\ setup.cfg + detect.cfg
+echo -1--------------co-op\ui\setup_mainmenu.inc
+echo -2--------co-op\cfg\ setup.cfg + detect.cfg
 echo -3------------------c++ Gamecode Build Version
 echo -4--------------------------------INI-FILES---
 echo -5------------------------globalstrings.loc---
@@ -145,17 +145,16 @@ echo Create and copy all needed pk3 files.
 echo Upload to HZM Updater Web Folder.
 echo ----------------------------------------------
 cd ../
-start _RELASE
-start _GAMEFILES
-start _GAMECODE\coop_game.sln
+start release
+start gamefiles
+start gamecode\EF2-game-coop.sln
 cd ../../../
-cd games/COOP EF2/
-start base
+start "GAMES\COOP EF2\base"
 pause
 
 cls
-echo -1--------------coop_mod\ui\setup_mainmenu.inc
-echo -2--------coop_mod\cfg\ setup.cfg + detect.cfg
+echo -1--------------co-op\ui\setup_mainmenu.inc
+echo -2--------co-op\cfg\ setup.cfg + detect.cfg
 echo -3------------------c++ Gamecode Build Version
 echo -4--------------------------------INI-FILES---
 echo -5------------------------globalstrings.loc---
